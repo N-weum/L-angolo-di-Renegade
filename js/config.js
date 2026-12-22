@@ -29,6 +29,6 @@ const CONFIG = {
   // ---------- Collegamento al database (Supabase) ----------
   // Si trovano in Supabase > Project Settings > API  (vedi GUIDA.md, passo 6)
   // Sono chiavi pensate per stare nel sito: la sicurezza la fanno le regole del database.
-  SUPABASE_URL: 'https://ckuaawfbwtfyqmbabeqs.supabase.co/rest/v1/',
+  SUPABASE_URL: 'https://ckuaawfbwtfyqmbabeqs.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_-ZRM3mFw39RskVcaaTjARw_zQjZMZYs'
 };
