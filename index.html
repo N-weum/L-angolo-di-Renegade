@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- "noindex": chiede ai motori di ricerca di non mostrare il sito, così si trova solo col link -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Poesie</title>
+
+  <!-- Font (puoi cambiarli: poi aggiorna i nomi in css/stile.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/stile.css">
+  <script src="js/config.js"></script>
+  <script src="js/comune.js"></script>
+</head>
+<body>
+
+  <!-- ===== TESTATA ===== -->
+  <header class="testata">
+    <h1 id="nome-sito"></h1>
+    <p class="sottotitolo" id="sottotitolo"></p>
+    <a class="link-instagram" id="link-instagram" href="#" target="_blank" rel="noopener noreferrer" hidden>Instagram</a>
+  </header>
+
+  <!-- ===== LE TRE SCHEDE ===== -->
+  <nav class="schede" role="tablist">
+    <button class="scheda" role="tab" data-scheda="info"></button>
+    <button class="scheda" role="tab" data-scheda="lettura"></button>
+    <button class="scheda" role="tab" data-scheda="bacheca"></button>
+  </nav>
+
+  <main class="contenitore">
+
+    <!-- ===== ZONA 1: INFO ===== -->
+    <section id="zona-info" data-zona="info">
+      <div class="carta" id="contenuto-info">
+        <p class="tenue">Caricamento…</p>
+      </div>
+    </section>
+
+    <!-- ===== ZONA 2: LETTURA ===== -->
+    <section id="zona-lettura" data-zona="lettura" hidden>
+      <div id="elenco-poesie">
+        <p class="tenue">Caricamento…</p>
+      </div>
+    </section>
+
+    <!-- ===== ZONA 3: BACHECA ===== -->
+    <section id="zona-bacheca" data-zona="bacheca" hidden>
+      <div class="carta">
+        <p id="bacheca-intro" style="margin-top:0"></p>
+        <form id="modulo-consiglio">
+          <label>
+            
+            <textarea name="testo" maxlength="500" required rows="3"></textarea>
+          </label>
+          <div class="azioni">
+            <button type="submit" class="btn">Lascia il consiglio</button>
+          </div>
+        </form>
+      </div>
+      <div class="carta bacheca-lista" id="elenco-consigli">
+        <p class="tenue">Caricamento…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="piede" id="piede"></footer>
+
+  <!-- ===== FINESTRA: SCEGLI IL TUO NOME ===== -->
+  <dialog id="dialogo-nome">
+    <form>
+      <h2>Come ti chiami?</h2>
+      <p>Per commentare e mettere like scegli un nome. Sarà tuo per sempre e nessun altro potrà usarlo. Non serve nessuna password.</p>
+      <label>
+        Il tuo nome
+        <input type="text" name="nome" maxlength="20" autocomplete="off" required>
+      </label>
+      <p class="tenue" style="font-size:.8rem;margin-top:-6px">Da 2 a 20 caratteri: lettere, numeri, punto, trattino, underscore.</p>
+      <p class="errore" role="alert"></p>
+      <div class="azioni">
+        <button type="submit" class="btn">Conferma</button>
+        <button type="button" class="btn btn-secondario" id="annulla-nome">Annulla</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="avviso" class="avviso" role="status"></div>
+
+  <!-- Libreria per parlare con il database -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/pubblico.js"></script>
+</body>
+</html>

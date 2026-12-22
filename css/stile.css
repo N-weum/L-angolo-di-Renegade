@@ -1,0 +1,241 @@
+/* ============================================================
+   STILE DEL SITO
+   Colori, font e sfondo sono tutti qui in cima: cambia questi
+   valori e si aggiorna tutto il sito (pagina pubblica e admin).
+   ============================================================ */
+
+:root {
+  /* ----- TEMA CHIARO (quello di default) ----- */
+  --colore-sfondo:        #f4efe7;                   /* colore dietro a tutto */
+  --colore-carta:         rgba(255, 252, 246, 0.90); /* i "fogli" dove c'è il testo */
+  --colore-testo:         #2c2622;
+  --colore-testo-tenue:   #7b7066;
+  --colore-accento:       #9a5a49;                   /* pulsanti, link, like */
+  --colore-accento-testo: #ffffff;                   /* scritta sui pulsanti */
+  --colore-bordo:         rgba(70, 50, 35, 0.16);
+  --colore-errore:        #b3362b;
+
+  /* ----- SFONDO PERSONALIZZATO -----
+     Per usare una tua immagine: copiala nella cartella "immagini"
+     (es. sfondo.jpg), poi sostituisci "none" con:
+        url("../immagini/sfondo.jpg")                                       */
+  --sfondo-immagine: none;
+
+  /* ----- FONT ----- (caricati da Google Fonts in index.html / admin.html) */
+  --font-titoli: 'Cormorant Garamond', Georgia, serif;
+  --font-poesie: 'Cormorant Garamond', Georgia, serif;
+  --font-testo:  'Lora', Georgia, serif;
+  --font-ui:     system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ----- MISURE ----- */
+  --larghezza-colonna: 720px;
+  --raggio: 14px;
+}
+
+/* ----- TEMA SCURO (si attiva con TEMA: 'scuro' in js/config.js) ----- */
+:root[data-tema="scuro"] {
+  --colore-sfondo:        #17140f;
+  --colore-carta:         rgba(36, 31, 26, 0.90);
+  --colore-testo:         #efe7dc;
+  --colore-testo-tenue:   #a89b8c;
+  --colore-accento:       #d79b86;
+  --colore-accento-testo: #1b1713;
+  --colore-bordo:         rgba(240, 225, 205, 0.16);
+  --colore-errore:        #f08a7d;
+}
+
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--colore-sfondo);
+  background-image: var(--sfondo-immagine);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--colore-testo);
+  font-family: var(--font-testo);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 { font-family: var(--font-titoli); font-weight: 600; line-height: 1.2; margin: 0 0 .5em; }
+a { color: var(--colore-accento); }
+[hidden] { display: none !important; }
+
+.contenitore { max-width: var(--larghezza-colonna); margin: 0 auto; padding: 0 20px; }
+.tenue { color: var(--colore-testo-tenue); }
+
+/* Un "foglio" dove sta il contenuto */
+.carta {
+  background: var(--colore-carta);
+  border: 1px solid var(--colore-bordo);
+  border-radius: var(--raggio);
+  padding: 24px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(3px);
+}
+
+
+/* ============================================================
+   TESTATA E SCHEDE
+   ============================================================ */
+.testata { text-align: center; padding: 56px 20px 18px; }
+.testata h1 { font-size: clamp(2.6rem, 8vw, 4rem); letter-spacing: .04em; margin-bottom: .1em; }
+.sottotitolo {
+  font-family: var(--font-ui); font-size: .8rem; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--colore-testo-tenue); margin: 0;
+}
+.link-instagram {
+  display: inline-block; margin-top: 14px; font-family: var(--font-ui);
+  font-size: .85rem; text-decoration: none; border-bottom: 1px solid currentColor;
+}
+
+.schede { display: flex; justify-content: center; gap: 6px; padding: 14px 10px 26px; flex-wrap: wrap; }
+.scheda {
+  font-family: var(--font-ui); font-size: .9rem; letter-spacing: .08em; text-transform: uppercase;
+  background: none; border: none; color: var(--colore-testo-tenue);
+  padding: 8px 16px; cursor: pointer; border-bottom: 2px solid transparent;
+}
+.scheda:hover { color: var(--colore-testo); }
+.scheda[aria-selected="true"] { color: var(--colore-testo); border-bottom-color: var(--colore-accento); }
+
+main { padding-bottom: 40px; }
+.piede { text-align: center; padding: 10px 20px 50px; font-family: var(--font-ui); font-size: .8rem; color: var(--colore-testo-tenue); }
+
+
+/* ============================================================
+   ZONA INFO
+   ============================================================ */
+.info-immagine { display: block; width: 100%; max-height: 420px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
+.testo-libero { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+
+/* ============================================================
+   ZONA LETTURA
+   ============================================================ */
+.poesia { padding: 0; overflow: hidden; }
+.poesia-titolo {
+  width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  background: none; border: none; color: inherit; text-align: left; cursor: pointer; padding: 18px 24px;
+}
+.poesia-titolo:hover { background: rgba(127, 100, 80, 0.07); }
+.poesia-nome { font-family: var(--font-titoli); font-size: 1.55rem; font-weight: 600; }
+.poesia-data { font-family: var(--font-ui); font-size: .78rem; color: var(--colore-testo-tenue); white-space: nowrap; }
+
+.poesia-corpo { padding: 4px 24px 24px; border-top: 1px solid var(--colore-bordo); }
+.poesia-testo {
+  font-family: var(--font-poesie); font-size: 1.3rem; line-height: 1.85;
+  white-space: pre-wrap; overflow-wrap: anywhere; padding: 22px 0 14px;
+}
+.poesia-immagine { display: block; max-width: 100%; margin: 22px auto 14px; border-radius: 8px; }
+
+.azioni-poesia { display: flex; align-items: center; gap: 12px; padding: 6px 0 14px; }
+.btn-like {
+  font-family: var(--font-ui); font-size: .95rem; cursor: pointer;
+  background: none; color: var(--colore-accento); border: 1px solid var(--colore-accento);
+  border-radius: 999px; padding: 6px 16px;
+}
+.btn-like.attivo { background: var(--colore-accento); color: var(--colore-accento-testo); }
+.btn-like:disabled { opacity: .6; cursor: default; }
+
+.commenti h3, .bacheca-lista h3 { font-size: 1.15rem; }
+.commento { padding: 10px 0; border-top: 1px solid var(--colore-bordo); font-size: .98rem; }
+.commento-chi { font-family: var(--font-ui); font-size: .82rem; color: var(--colore-testo-tenue); }
+.commento-chi strong { color: var(--colore-testo); }
+.commento-testo { white-space: pre-wrap; overflow-wrap: anywhere; margin: 2px 0 0; }
+
+
+/* ============================================================
+   FORM E PULSANTI
+   ============================================================ */
+label { display: block; font-family: var(--font-ui); font-size: .85rem; color: var(--colore-testo-tenue); margin-bottom: 14px; }
+input[type="text"], input[type="email"], input[type="password"], input[type="url"], textarea {
+  display: block; width: 100%; margin-top: 5px; padding: 10px 12px;
+  font: inherit; font-size: 1rem; color: var(--colore-testo);
+  background: rgba(255, 255, 255, 0.55); border: 1px solid var(--colore-bordo); border-radius: 8px;
+}
+:root[data-tema="scuro"] input[type="text"], :root[data-tema="scuro"] input[type="email"],
+:root[data-tema="scuro"] input[type="password"], :root[data-tema="scuro"] input[type="url"],
+:root[data-tema="scuro"] textarea { background: rgba(0, 0, 0, 0.25); }
+textarea { resize: vertical; min-height: 90px; }
+input:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--colore-accento); outline-offset: 1px; }
+
+.btn {
+  font-family: var(--font-ui); font-size: .92rem; cursor: pointer;
+  background: var(--colore-accento); color: var(--colore-accento-testo);
+  border: 1px solid var(--colore-accento); border-radius: 8px; padding: 9px 18px;
+}
+.btn:disabled { opacity: .6; cursor: default; }
+.btn-secondario { background: none; color: var(--colore-accento); }
+.btn-pericolo { background: none; color: var(--colore-errore); border-color: var(--colore-errore); }
+.btn-piccolo { padding: 5px 12px; font-size: .82rem; }
+.azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+.errore { color: var(--colore-errore); font-family: var(--font-ui); font-size: .85rem; min-height: 1.2em; margin: 6px 0; }
+
+
+/* ============================================================
+   BACHECA
+   ============================================================ */
+.consiglio { padding: 12px 0; border-top: 1px solid var(--colore-bordo); }
+
+
+/* ============================================================
+   FINESTRA "SCEGLI IL TUO NOME" e MESSAGGI
+   ============================================================ */
+dialog {
+  border: 1px solid var(--colore-bordo); border-radius: var(--raggio); padding: 26px;
+  background: var(--colore-sfondo); color: var(--colore-testo); max-width: 380px; width: calc(100% - 40px);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+dialog h2 { font-size: 1.5rem; }
+dialog p { font-size: .95rem; }
+
+.avviso {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--colore-testo); color: var(--colore-sfondo); font-family: var(--font-ui); font-size: .9rem;
+  padding: 10px 18px; border-radius: 999px; transition: .25s; max-width: calc(100% - 40px); text-align: center; z-index: 50;
+}
+.avviso.visibile { opacity: 1; transform: translate(-50%, 0); }
+.avviso.errore { background: var(--colore-errore); color: #fff; }
+
+
+/* ============================================================
+   PAGINA ADMIN
+   ============================================================ */
+.barra-admin { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 0 4px; flex-wrap: wrap; }
+.barra-admin h1 { font-size: 2rem; margin: 0; }
+
+.riga-admin {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 0; border-top: 1px solid var(--colore-bordo);
+}
+.riga-admin:first-of-type { border-top: none; }
+.riga-admin-testo { flex: 1 1 220px; min-width: 0; }
+.riga-admin-titolo { font-family: var(--font-titoli); font-size: 1.25rem; font-weight: 600; overflow-wrap: anywhere; }
+.riga-admin-sotto { font-family: var(--font-ui); font-size: .8rem; color: var(--colore-testo-tenue); overflow-wrap: anywhere; }
+
+.badge { font-family: var(--font-ui); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+.badge-bozza { background: rgba(127, 100, 80, .18); color: var(--colore-testo-tenue); }
+.badge-pubblicata { background: var(--colore-accento); color: var(--colore-accento-testo); }
+
+fieldset { border: 1px solid var(--colore-bordo); border-radius: 8px; margin: 0 0 14px; padding: 8px 14px 4px; }
+legend { font-family: var(--font-ui); font-size: .85rem; color: var(--colore-testo-tenue); padding: 0 6px; }
+fieldset label { display: inline-block; margin-right: 18px; color: var(--colore-testo); }
+.anteprima-immagine { display: block; max-width: 100%; max-height: 260px; margin: 8px 0 12px; border-radius: 8px; }
+
+
+@media (max-width: 560px) {
+  .testata { padding-top: 40px; }
+  .carta { padding: 18px; }
+  .poesia-titolo { padding: 16px 18px; }
+  .poesia-corpo { padding: 4px 18px 20px; }
+  .poesia-nome { font-size: 1.35rem; }
+  .poesia-testo { font-size: 1.2rem; }
+}

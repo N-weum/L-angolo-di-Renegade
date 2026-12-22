@@ -1,0 +1,12 @@
+Cartella delle tue grafiche.
+
+Per mettere uno sfondo:
+ 1. copia qui l'immagine, ad esempio  sfondo.jpg
+ 2. apri css/stile.css e cerca la riga
+        --sfondo-immagine: none;
+    e cambiala in
+        --sfondo-immagine: url("../immagini/sfondo.jpg");
+
+Consiglio: usa un file non troppo pesante (sotto 500 KB) così il sito si apre in fretta.
+Le immagini delle poesie e la foto della zona Info NON vanno qui:
+si caricano dal pannello admin e finiscono nel database.
