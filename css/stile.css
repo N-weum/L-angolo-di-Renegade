@@ -8,7 +8,7 @@
   /* ----- TEMA CHIARO (quello di default) ----- */
   --colore-sfondo:        #f4efe7;                   /* colore dietro a tutto */
   --colore-carta:         rgba(255, 252, 246, 0.90); /* i "fogli" dove c'è il testo */
-  --colore-testo:         #2c2622;
+  --colore-testo:         #ffffff;
   --colore-testo-tenue:   #7b7066;
   --colore-accento:       #9a5a49;                   /* pulsanti, link, like */
   --colore-accento-testo: #ffffff;                   /* scritta sui pulsanti */
