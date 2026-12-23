@@ -25,7 +25,7 @@
      Copia l'immagine nella cartella "immagini" con il nome testata.jpg,
      poi sostituisci "none" con:
         url("../immagini/testata.jpg")                                      */
-  --testata-immagine: url("../immagini/Anna Sfondo.jpg");
+  --testata-immagine: url("../immagini/Anna Sfondo.png");
   --testata-velo: transparent;                   /* per scurire la foto: rgba(0, 0, 0, 0.35) */
   --colore-testata-testo: var(--colore-testo);   /* con una foto scura metti #ffffff */
 
