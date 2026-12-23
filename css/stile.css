@@ -21,6 +21,14 @@
         url("../immagini/sfondo.jpg")                                       */
   --sfondo-immagine: none;
 
+  /* ----- IMMAGINE DELLA TESTATA (la zona col nome in alto) -----
+     Copia l'immagine nella cartella "immagini" con il nome testata.jpg,
+     poi sostituisci "none" con:
+        url("../immagini/testata.jpg")                                      */
+  --testata-immagine: url("../immagini/Anna Sfondo.jpg");
+  --testata-velo: transparent;                   /* per scurire la foto: rgba(0, 0, 0, 0.35) */
+  --colore-testata-testo: var(--colore-testo);   /* con una foto scura metti #ffffff */
+
   /* ----- FONT ----- (caricati da Google Fonts in index.html / admin.html) */
   --font-titoli: 'Cormorant Garamond', Georgia, serif;
   --font-poesie: 'Cormorant Garamond', Georgia, serif;
@@ -85,7 +93,18 @@ a { color: var(--colore-accento); }
 /* ============================================================
    TESTATA E SCHEDE
    ============================================================ */
-.testata { text-align: center; padding: 56px 20px 18px; }
+.testata {
+  text-align: center;
+  padding: 40px 20px;
+  min-height: clamp(220px, 38vw, 400px);          /* altezza: più alta sul PC, più bassa sul telefono */
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background-image: linear-gradient(var(--testata-velo), var(--testata-velo)), var(--testata-immagine);
+  background-size: cover;                         /* l'immagine copre sempre tutta la zona */
+  background-position: center;
+  color: var(--colore-testata-testo);
+  border-bottom: 1px solid var(--colore-bordo);   /* la linea sotto la testata */
+}
+.testata .sottotitolo, .testata .link-instagram { color: inherit; }
 .testata h1 { font-size: clamp(2.6rem, 8vw, 4rem); letter-spacing: .04em; margin-bottom: .1em; }
 .sottotitolo {
   font-family: var(--font-ui); font-size: .8rem; letter-spacing: .3em;
@@ -232,7 +251,7 @@ fieldset label { display: inline-block; margin-right: 18px; color: var(--colore-
 
 
 @media (max-width: 560px) {
-  .testata { padding-top: 40px; }
+  .testata { padding: 32px 16px; min-height: 200px; }
   .carta { padding: 18px; }
   .poesia-titolo { padding: 16px 18px; }
   .poesia-corpo { padding: 4px 18px 20px; }
