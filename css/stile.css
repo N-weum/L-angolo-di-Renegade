@@ -8,7 +8,7 @@
   /* ----- TEMA CHIARO (quello di default) ----- */
   --colore-sfondo:        #f4efe7;                   /* colore dietro a tutto */
   --colore-carta:         rgba(255, 252, 246, 0.90); /* i "fogli" dove c'è il testo */
-  --colore-testo:         #000000;
+  --colore-testo:         #2c2622;
   --colore-testo-tenue:   #7b7066;
   --colore-accento:       #9a5a49;                   /* pulsanti, link, like */
   --colore-accento-testo: #ffffff;                   /* scritta sui pulsanti */
@@ -26,8 +26,14 @@
      poi sostituisci "none" con:
         url("../immagini/testata.jpg")                                      */
   --testata-immagine: url("../immagini/Anna Sfondo.png");
-  --testata-velo: transparent;                   /* per scurire la foto: rgba(0, 0, 0, 0.35) */
-  --colore-testata-testo: var(--colore-testo);   /* con una foto scura metti #ffffff */
+  --testata-velo: rgba(0, 0, 0, 0.30);           /* scurisce la foto per far leggere il testo (0 = nessun velo: transparent) */
+  --colore-testata-testo: #ffffff;               /* COLORE di "Anna poesie" (solo la testata). Con foto chiara prova #2c2622 */
+  --ombra-testata: 0 1px 8px rgba(0, 0, 0, 0.35); /* leggera ombra dietro le scritte; per toglierla: none */
+
+  /* ----- COLORE DEL LIKE (solo il pulsante cuore) -----
+     Cambia solo questo, senza toccare gli altri colori del sito. */
+  --colore-like: var(--colore-accento);            /* contorno e cuore */
+  --colore-like-testo: var(--colore-accento-testo); /* il cuore quando il like è attivo */
 
   /* ----- FONT ----- (caricati da Google Fonts in index.html / admin.html) */
   --font-titoli: 'Cormorant Garamond', Georgia, serif;
@@ -102,6 +108,7 @@ a { color: var(--colore-accento); }
   background-size: cover;                         /* l'immagine copre sempre tutta la zona */
   background-position: center;
   color: var(--colore-testata-testo);
+  text-shadow: var(--ombra-testata);
   border-bottom: 1px solid var(--colore-bordo);   /* la linea sotto la testata */
 }
 .testata .sottotitolo, .testata .link-instagram { color: inherit; }
@@ -157,10 +164,10 @@ main { padding-bottom: 40px; }
 .azioni-poesia { display: flex; align-items: center; gap: 12px; padding: 6px 0 14px; }
 .btn-like {
   font-family: var(--font-ui); font-size: .95rem; cursor: pointer;
-  background: none; color: var(--colore-accento); border: 1px solid var(--colore-accento);
+  background: none; color: var(--colore-like); border: 1px solid var(--colore-like);
   border-radius: 999px; padding: 6px 16px;
 }
-.btn-like.attivo { background: var(--colore-accento); color: var(--colore-accento-testo); }
+.btn-like.attivo { background: var(--colore-like); color: var(--colore-like-testo); }
 .btn-like:disabled { opacity: .6; cursor: default; }
 
 .commenti h3, .bacheca-lista h3 { font-size: 1.15rem; }
