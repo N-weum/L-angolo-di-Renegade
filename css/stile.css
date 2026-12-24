@@ -152,6 +152,7 @@ main { padding-bottom: 40px; }
 }
 .poesia-titolo:hover { background: rgba(127, 100, 80, 0.07); }
 .poesia-nome { font-family: var(--font-titoli); font-size: 1.55rem; font-weight: 600; }
+.poesia-cuore { color: var(--colore-like); font-size: .8em; margin-left: .45em; }
 .poesia-data { font-family: var(--font-ui); font-size: .78rem; color: var(--colore-testo-tenue); white-space: nowrap; }
 
 .poesia-corpo { padding: 4px 24px 24px; border-top: 1px solid var(--colore-bordo); }
