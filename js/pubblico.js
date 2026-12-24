@@ -222,8 +222,13 @@ async function caricaPoesie() {
 // Una voce dell'elenco: il titolo; cliccando si apre il contenuto
 function creaVocePoesia(poesia) {
   const corpo = el('div', { class: 'poesia-corpo', hidden: true });
+  // Cuoricino accanto al titolo: visibile solo se questo lettore ha messo like
+  const cuore = el('span', {
+    class: 'poesia-cuore', 'data-poesia': poesia.id, 'aria-label': 'Ti è piaciuta',
+    hidden: !mieiLike.has(poesia.id), testo: CONFIG.ICONA_LIKE_PIENA
+  });
   const titolo = el('button', { class: 'poesia-titolo', type: 'button', 'aria-expanded': 'false' },
-    el('span', { class: 'poesia-nome', testo: poesia.titolo }),
+    el('span', { class: 'poesia-nome' }, poesia.titolo, cuore),
     el('span', { class: 'poesia-data', testo: formatoData(poesia.pubblicata_il) })
   );
 
@@ -239,6 +244,12 @@ function creaVocePoesia(poesia) {
   });
 
   return el('article', { class: 'carta poesia' }, titolo, corpo);
+}
+
+// Mostra o nasconde il cuoricino accanto al titolo, secondo i like di questo lettore
+function aggiornaCuoreTitolo(poesiaId) {
+  const cuore = document.querySelector(`.poesia-cuore[data-poesia="${poesiaId}"]`);
+  if (cuore) cuore.hidden = !mieiLike.has(poesiaId);
 }
 
 // Contenuto della poesia + like + commenti
@@ -260,6 +271,7 @@ function riempiCorpoPoesia(poesia, corpo) {
     bottoneLike.classList.toggle('attivo', messo);
     bottoneLike.setAttribute('aria-pressed', String(messo));
     bottoneLike.textContent = `${messo ? CONFIG.ICONA_LIKE_PIENA : CONFIG.ICONA_LIKE_VUOTA} ${contatoreLike[poesia.id] || 0}`;
+    aggiornaCuoreTitolo(poesia.id);
   };
   aggiornaLike();
 
